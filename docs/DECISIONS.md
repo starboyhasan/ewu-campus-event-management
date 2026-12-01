@@ -1,0 +1,26 @@
+# Design decisions
+
+Choices made where the brief was ambiguous, and the reasons for them.
+
+| ID | Decision | Why |
+|---|---|---|
+| D-01 | **Supabase project.** I used the project already linked to the Supabase MCP connection (`ymykavyeownuuulzexez`). It was empty: no tables and no migrations. | The MCP connection is scoped to this one project. |
+| D-02 | **`events.club_id` is NULLABLE** (`ON DELETE SET NULL`). | Faculty or department events (for example "Research Paper Writing Seminar") have no club. Deleting a club keeps its event history as university events. |
+| D-03 | **`users.dept_id` is NULLABLE** (`ON DELETE SET NULL`). | Sign-up must work before a department is chosen, and deleting a department must not delete people. |
+| D-04 | **Lookup tables use surrogate identity keys** (`role_id`, `category_id`, …) plus `UNIQUE` natural keys (`role_name`, `dept_code`, …). | This follows the brief's column list. The UNIQUE constraint keeps each natural key a candidate key, so 3NF/BCNF still holds. |
+| D-05 | **No extra tables were added.** The 11 tables in the brief are already in 3NF. | Any addition would have needed a normalization justification and was not required. |
+| D-06 | **The venue double-booking rule is enforced twice:** (1) a trigger with an `EXISTS` overlap subquery gives a friendly message, and (2) an `EXCLUDE USING gist` constraint on `(venue_id, tstzrange(start,end))` `WHERE status='Approved'`. | The trigger shows the nested-query technique and a readable error. The exclusion constraint closes the race when two admins approve at the same moment. Needs `btree_gist`. |
+| D-07 | **Four nested-query functions run their body as `SECURITY DEFINER` in the non-exposed `private` schema:** Q01 seats remaining, Q08 overall average rating, Q09 relational division, and Q10 ALL/ANY. Their public API wrapper stays `SECURITY INVOKER`. | These queries need university-wide aggregates that RLS correctly hides from the caller. For example, a student cannot see other students' registrations, so `COUNT(*)` would always be 0 or 1. Each private function checks the caller's role itself and returns only public or aggregate columns. `private` is not exposed through PostgREST. Every other function is `SECURITY INVOKER`. |
+| D-08 | **Friendly errors use custom SQLSTATE class `EW`** (`EW001` double booking … `EW009` bad parameter). | `src/lib/errors.ts` shows `EW*` messages as written and maps standard codes (23505, 23503, 23514, 42501) and constraint names to plain sentences. Raw Postgres text is never shown. |
+| D-09 | **Admin "create user" / "delete user" run through `private.admin_create_user` / `admin_delete_user`** (SECURITY DEFINER, admin-checked), not the service-role key. | The service-role key never reaches the deployed app. The brief allows it only in local scripts. |
+| D-10 | **`cacheComponents` is turned off** in `next.config.ts`. | Every panel page depends on the auth cookie and RLS, so static prerendering has nothing to cache. With it on, the build failed with "uncached data during prerendering". |
+| D-11 | **Organizer edits to event content send the event back to `Pending`** (the trigger does this). Organizers can delete only `Pending`/`Rejected` events; approved events are cancelled instead. | This keeps the history of approved events and their registrations. |
+| D-12 | **A cancelled registration is kept as `attendance_status='Cancelled'`, not deleted.** Re-registering reactivates it and re-runs the capacity and deadline checks. | This respects `UNIQUE(event_id,user_id)` and keeps the history the brief asks for. |
+| D-13 | **Seed data lives in `supabase/seed.sql`** and is written relative to "today" = 30 Nov 2026 (Fall 2026 semester). Past events are `Completed`. | It gives realistic past and future data. Past registrations are inserted by the database owner (`private.is_backend()`), which the triggers allow. |
+| D-14 | **Demo password `Demo@12345`** for the 3 demo accounts; `Ewu@2026!` for the other 32 seeded accounts. | Easy to demo. They are not real secrets: these are throwaway demo accounts on a course project. |
+| D-15 | **Times are stored as `timestamptz` and shown in `Asia/Dhaka`.** | EWU is in Dhaka. Form inputs are read as Dhaka wall-clock time (`+06:00`). |
+| D-16 | **Q-number scheme:** Q01–Q13 follow the brief's table; Q14 (organizer stats) and Q15 (approval clash flag) are extra; Q06b and Q08b are role-specific variants. | Some brief items needed one variant per role. |
+| D-17 | **Local git identity** `Monjur <monjur@users.noreply.github.com>` was set per repository. | No global git identity was configured on the machine. |
+| D-18 | **The Vercel project is named `ewu-campus-event-management`.** | A different project, `ewu-campus-events`, already existed in the account. It was left untouched because it may be the user's own earlier work. |
+| D-19 | **Native `<select>` is used inside forms** instead of the Base UI Select. | It works directly with `react-hook-form` `register`, is accessible by default, and behaves well on mobile. |
+| D-20 | **The SQL Query Lab shows each function's source live from the catalog** (`pg_get_functiondef` through the whitelisted `get_query_source()`). | The SQL shown to the faculty is exactly what runs, not a copy that could drift. |

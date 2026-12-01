@@ -1,4 +1,4 @@
-﻿import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { ACCOUNTS, expectToast, uid } from "./helpers";
 
 test.use({ storageState: ACCOUNTS.admin.state });

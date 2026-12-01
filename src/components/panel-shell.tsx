@@ -159,8 +159,10 @@ export function PanelShell({
   const [open, setOpen] = React.useState(false);
   return (
     <div className="flex min-h-dvh">
-      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 lg:block">
-        <SidebarBody role={role} user={user} />
+      <aside className="hidden w-64 shrink-0 bg-sidebar lg:block">
+        <div className="sticky top-0 h-dvh">
+          <SidebarBody role={role} user={user} />
+        </div>
       </aside>
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="left" className="w-72 border-0 p-0" showCloseButton={false}>

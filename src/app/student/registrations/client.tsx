@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -48,7 +48,7 @@ export function RegistrationsClient({ rows }: { rows: Row[] }) {
             cell: (r) => (
               <div>
                 <p className="font-medium">{r.title}</p>
-                <p className="text-xs text-muted-foreground">{r.category_name} Â· {r.venue_name}</p>
+                <p className="text-xs text-muted-foreground">{r.category_name} · {r.venue_name}</p>
               </div>
             ),
           },

@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CalendarDays, CalendarPlus, Clock, Star, Ticket } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Organizer dashboard" };
 export default async function OrganizerDashboard() {
   const me = await requireRole("Organizer");
   const supabase = await createClient();
-  // Q14 â€” correlated scalar subqueries per event
+  // Q14 — correlated scalar subqueries per event
   const { data } = await supabase.rpc("get_my_event_stats");
   const events = data ?? [];
   const now = nowMs();
@@ -32,13 +32,13 @@ export default async function OrganizerDashboard() {
       <PageHeader
         eyebrow="Organizer"
         title={`Welcome, ${me.full_name.split(" ")[0]}`}
-        description="Your events at a glance. Counts and ratings come from get_my_event_stats() â€” correlated scalar subqueries."
+        description="Your events at a glance. Counts and ratings come from get_my_event_stats() — correlated scalar subqueries."
         actions={<Link href="/organizer/events/new" className={buttonVariants()}><CalendarPlus /> New event</Link>}
       />
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="My events" value={events.length} icon={CalendarDays} hint={`${events.filter((e) => e.status === "Pending").length} pending approval`} />
         <StatCard label="Registrations" value={totalReg} icon={Ticket} tone="green" hint="across all my events" />
-        <StatCard label="Average rating" value={avgRating ? avgRating.toFixed(2) : "â€”"} icon={Star} tone="gold" hint={`${rated.length} rated events`} />
+        <StatCard label="Average rating" value={avgRating ? avgRating.toFixed(2) : "—"} icon={Star} tone="gold" hint={`${rated.length} rated events`} />
         <StatCard label="Upcoming" value={upcoming.length} icon={Clock} tone="rose" hint="approved or pending" />
       </div>
       <div className="mt-6 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
@@ -52,8 +52,8 @@ export default async function OrganizerDashboard() {
                     <Link href={`/organizer/events/${e.event_id}`} className="font-medium hover:underline">{e.title}</Link>
                     <p className="text-xs text-muted-foreground">{fmtDateTime(e.start_time)}</p>
                   </div>
-                  <span className="text-xs tabular-nums text-muted-foreground">{e.registered}/{e.max_participants} reg Â· {e.attended} att</span>
-                  {e.avg_rating != null && <span className="text-xs text-gold-foreground dark:text-gold">â˜… {e.avg_rating}</span>}
+                  <span className="text-xs tabular-nums text-muted-foreground">{e.registered}/{e.max_participants} reg · {e.attended} att</span>
+                  {e.avg_rating != null && <span className="text-xs text-gold-foreground dark:text-gold">★ {e.avg_rating}</span>}
                   <StatusBadge status={e.status} />
                 </li>
               ))}

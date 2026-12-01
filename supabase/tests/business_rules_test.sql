@@ -1,4 +1,4 @@
-﻿-- =====================================================================
+-- =====================================================================
 -- Business-rule trigger tests. Every case MUST raise the expected error.
 -- Runs inside a transaction that is rolled back, so data is untouched.
 -- Usage: psql "$DATABASE_URL" -f supabase/tests/business_rules_test.sql
@@ -27,7 +27,7 @@ begin
 end $$;
 grant execute on function pg_temp.expect_error(text, text, text) to authenticated;
 -- T1 venue double booking: approve a pending event that overlaps an approved one
---    (Spring Musical Auditions 16 Dec 17:00 vs Victory Day Programme 16:00â€“20:00, Main Auditorium)
+--    (Spring Musical Auditions 16 Dec 17:00 vs Victory Day Programme 16:00–20:00, Main Auditorium)
 select pg_temp.expect_error(
   'T1 venue double-booking blocked',
   $q$ update public.events set status = 'Approved'
