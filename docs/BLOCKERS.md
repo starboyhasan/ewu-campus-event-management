@@ -1,30 +1,12 @@
 # Blockers: things only the project owner can provide
 
-## B-1 · Public GitHub repository (needs GitHub authentication)
+## B-1 · Public GitHub repository: RESOLVED
 
-The GitHub CLI (`gh`) is **not installed**. No GitHub credentials are available on this machine: there is no `GITHUB_TOKEN`/`GH_TOKEN`, no SSH key, and the Git Credential Manager has no stored login. The brief says to push "if `gh` is authenticated", so the push was skipped. Everything is committed locally on branch `main`.
+Originally blocked because `gh` was not installed and no GitHub login existed on the machine. I installed the GitHub CLI as a portable binary, and the owner approved GitHub's device login (account `starboyhasan`). The public repo was then created and pushed:
 
-To publish, pick one option.
+**https://github.com/starboyhasan/ewu-campus-event-management** (public, default branch `main`)
 
-Option A, using the GitHub CLI:
-
-```powershell
-winget install GitHub.cli
-gh auth login
-cd ewu-campus-event-management
-gh repo create ewu-campus-event-management --public --source . --push
-```
-
-Option B, using the website: create an empty **public** repo named `ewu-campus-event-management` on github.com, then run:
-
-```powershell
-git remote add origin https://github.com/<your-username>/ewu-campus-event-management.git
-git push -u origin main
-```
-
-After pushing, update the GitHub link in these two places, then commit and redeploy (`vercel deploy --prod`):
-- `src/lib/env.ts`: the `githubUrl` value, which is the footer link
-- `README.md`: the badge or link
+The footer link (`src/lib/env.ts`) and the README now point to it.
 
 ## B-2 · Supabase Auth URL configuration (dashboard only)
 

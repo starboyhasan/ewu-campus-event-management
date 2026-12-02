@@ -56,7 +56,7 @@ Every box is ticked only after it was verified. Evidence is shown next to each i
 - [x] Production: https://ewu-campus-event-management.vercel.app (READY)
 - [x] **Playwright 32/32 passing against the live URL**, which logs in as all three roles
 - [x] Vercel runtime errors: none
-- [ ] Public GitHub repo: **blocked** (no GitHub credentials, `gh` not installed). See BLOCKERS B-1. All work is committed locally on `main`.
+- [x] Public GitHub repo: https://github.com/starboyhasan/ewu-campus-event-management (public, `main`; created and pushed with `gh`, verified with `gh repo view`)
 - [ ] Supabase Auth Site URL / redirect URLs: a dashboard-only step, see BLOCKERS B-2. It is not needed for email/password login, which is verified working on the live site.
 
 ## Phase 9: Docs and screenshots

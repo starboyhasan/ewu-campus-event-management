@@ -23,4 +23,5 @@ Choices made where the brief was ambiguous, and the reasons for them.
 | D-17 | **Local git identity** `Monjur <monjur@users.noreply.github.com>` was set per repository. | No global git identity was configured on the machine. |
 | D-18 | **The Vercel project is named `ewu-campus-event-management`.** | A different project, `ewu-campus-events`, already existed in the account. It was left untouched because it may be the user's own earlier work. |
 | D-19 | **Native `<select>` is used inside forms** instead of the Base UI Select. | It works directly with `react-hook-form` `register`, is accessible by default, and behaves well on mobile. |
+| D-21 | **GitHub repo owner is `starboyhasan`**, the account that authorized the `gh` device login. The repo is `ewu-campus-event-management` (public). | The footer link and README use that address. |
 | D-20 | **The SQL Query Lab shows each function's source live from the catalog** (`pg_get_functiondef` through the whitelisted `get_query_source()`). | The SQL shown to the faculty is exactly what runs, not a copy that could drift. |

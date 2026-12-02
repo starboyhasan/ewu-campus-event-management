@@ -9,7 +9,7 @@ A campus event platform with three separate panels:
 
 It is built on a normalized **PostgreSQL** schema with triggers, Row Level Security and **17 nested-query functions** that you can run live in the app.
 
-🔗 **Live site:** https://ewu-campus-event-management.vercel.app
+🔗 **Live site:** https://ewu-campus-event-management.vercel.app · 📦 **Source:** https://github.com/starboyhasan/ewu-campus-event-management
 
 | Demo account | Password | Lands on |
 |---|---|---|
@@ -54,7 +54,7 @@ Next.js 16 (App Router) · TypeScript (strict) · Tailwind CSS 4 · shadcn/ui (B
 
 ```bash
 # 1. clone
-git clone https://github.com/<your-username>/ewu-campus-event-management.git
+git clone https://github.com/starboyhasan/ewu-campus-event-management.git
 cd ewu-campus-event-management
 npm install
 
