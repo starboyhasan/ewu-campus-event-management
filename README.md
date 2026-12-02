@@ -32,6 +32,54 @@ The sign-in page has one-click buttons that fill these in. The 32 other seeded a
 
 ![ER diagram](docs/images/er-diagram.png)
 
+## Screenshots
+
+Captured by Playwright from the running app with the seed data. All 33 are listed in [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md).
+
+### Admin panel
+
+| Dashboard (KPIs and charts) | Approval queue with clash detection |
+|---|---|
+| <img src="docs/screenshots/10-admin-dashboard.png" alt="Admin dashboard" width="100%"> | <img src="docs/screenshots/11-admin-approval-queue.png" alt="Approval queue" width="100%"> |
+
+| Reports (nested queries) | SQL Query Lab |
+|---|---|
+| <img src="docs/screenshots/17-admin-reports.png" alt="Admin reports" width="100%"> | <img src="docs/screenshots/18-admin-query-lab.png" alt="Admin SQL Query Lab" width="100%"> |
+
+### Organizer panel
+
+| Dashboard | Event form with free-venue lookup |
+|---|---|
+| <img src="docs/screenshots/20-organizer-dashboard.png" alt="Organizer dashboard" width="100%"> | <img src="docs/screenshots/27-organizer-free-venues.png" alt="Free venues lookup" width="100%"> |
+
+| Feedback and missing ratings | Reports (loyal members, ALL / ANY) |
+|---|---|
+| <img src="docs/screenshots/24-organizer-feedback.png" alt="Organizer feedback" width="100%"> | <img src="docs/screenshots/25-organizer-reports.png" alt="Organizer reports" width="100%"> |
+
+### Student panel
+
+| Dashboard with recommendations | Browse events (seats remaining) |
+|---|---|
+| <img src="docs/screenshots/30-student-dashboard.png" alt="Student dashboard" width="100%"> | <img src="docs/screenshots/31-student-browse.png" alt="Browse events" width="100%"> |
+
+| Friendly error when an event is full | Feedback |
+|---|---|
+| <img src="docs/screenshots/41-event-full-error.png" alt="Event full error" width="100%"> | <img src="docs/screenshots/33-student-feedback.png" alt="Student feedback" width="100%"> |
+
+### SQL Query Lab: relational division (double NOT EXISTS) run live
+
+<img src="docs/screenshots/19-query-lab-relational-division.png" alt="Relational division in the SQL Query Lab" width="100%">
+
+### Public pages, mobile and dark mode
+
+| Landing page | Sign in |
+|---|---|
+| <img src="docs/screenshots/01-landing.png" alt="Landing page" width="100%"> | <img src="docs/screenshots/02-login.png" alt="Sign in" width="100%"> |
+
+| Mobile dashboard | Mobile drawer | Dark mode |
+|---|---|---|
+| <img src="docs/screenshots/42-mobile-student-dashboard.png" alt="Mobile dashboard" width="100%"> | <img src="docs/screenshots/43-mobile-drawer.png" alt="Mobile drawer" width="100%"> | <img src="docs/screenshots/44-dark-mode.png" alt="Dark mode" width="100%"> |
+
 ## Features
 
 - **Student:** browse and filter events (seats remaining computed by a correlated subquery); register or cancel, with full, past-deadline and duplicate registrations blocked by the database; recommendations; feedback after attending; join and leave clubs; edit profile
