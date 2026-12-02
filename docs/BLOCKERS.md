@@ -8,11 +8,15 @@ Originally blocked because `gh` was not installed and no GitHub login existed on
 
 The footer link (`src/lib/env.ts`) and the README now point to it.
 
-## B-2 · Supabase Auth URL configuration (dashboard only)
+## B-2 · Supabase Auth URL configuration: DONE for production (dashboard-only setting)
 
-The Supabase MCP tools cannot change Auth settings. Email/password sign-in does not depend on redirect URLs, and the app works today: all three roles were tested on the live URL. For completeness, set these in **Supabase → Authentication → URL Configuration**:
-- **Site URL:** `https://ewu-campus-event-management.vercel.app`
-- **Redirect URLs:** `https://ewu-campus-event-management.vercel.app/**`, `http://localhost:3000/**`
+The Supabase tools I had cannot change Auth settings, so the project owner set them in the dashboard. I verified the result against the live auth server on 2026-12-02:
+- The **Site URL** is `https://ewu-campus-event-management.vercel.app`.
+- A `redirect_to` on the Vercel domain, including a sub-path such as `/auth/callback`, is honoured.
+- An unknown site (`https://evil.example.com/steal`) is not honoured; Supabase falls back to the Site URL.
+- `http://localhost:3000/**` is **not** on the list. This is optional and only affects email confirmation or password-reset links when running locally. To add it, go to **Supabase → Authentication → URL Configuration → Redirect URLs** and add `http://localhost:3000/**`.
+
+Email/password sign-in does not depend on redirect URLs, and works on the live site.
 
 ## B-3 · Leaked-password protection (security advisor WARN, not an error)
 
